@@ -1,0 +1,20 @@
+ES MOBILYA DESIGN — TELEFON UYGULAMASI KURULUM REHBERI
+=======================================================
+
+Bu paket hem iPhone (iOS) hem de Android telefonlar icin 3 farkli kurulum secenegi sunar:
+
+1) HIZLI KURULUM (Uygulama Magazasina Gerek Kalmadan - PWA):
+   - www/ klasorunu herhangi bir HTTPS web alanina (Netlify Drop, Vercel, kendi siteniz vb.) yukleyin.
+   - iPhone (Safari): Siteyi acin -> Paylas butonuna basin -> "Ana Ekrana Ekle" secin.
+   - Android (Chrome): Siteyi acin -> Sag ust menu -> "Uygulamayi Yukle" veya "Ana Ekrana Ekle" secin.
+   - Telefonunuzun ana ekraninda ES | MOBILYA DESIGN ikonuyla tam ekran uygulama olarak acilir.
+
+2) ANDROID APK OLUSTURMA (Windows / Mac):
+   - Bilgisayarinizda Node.js ve Android Studio kurulu olmalidir.
+   - APK_OLUSTUR.bat dosyasina cift tiklayin.
+   - Acilan Android Studio icinde "Build > Build Bundle(s) / APK(s) > Build APK(s)" secin.
+
+3) IPHONE / IPAD UYGULAMASI (Mac + Xcode):
+   - Yuklediginiz AppIcon.appiconset dosyalari (tum iPhone/iPad boyutlari tamamlanmis halde)
+     paketin icindeki AppIcon.appiconset/ klasorundedir.
+   - Mac terminalinde ./IOS_OLUSTUR.sh calistirin; Xcode acildiginda dogrudan iPhone'a kurabilirsiniz.

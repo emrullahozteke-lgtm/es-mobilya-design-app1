@@ -1,0 +1,29 @@
+CODEMAGIC ILE MAC OLMADAN APP STORE YAYINLAMA REHBERI
+=====================================================
+
+1. APPLE DEVELOPER & APP STORE CONNECT HAZIRLIGI:
+   a) https://developer.apple.com uzerinden Apple Developer uyeliginizi acin.
+   b) Developer Portal > Certificates, Identifiers & Profiles > Identifiers kismindan
+      Bundle ID olarak "com.esmobilyadesign.app" kaydini olusturun.
+   c) https://appstoreconnect.apple.com > My Apps > "+" (New App) ile uygulamayi ekleyin
+      (Bundle ID: com.esmobilyadesign.app, Ad: ES Mobilya Design).
+   d) App Store Connect > Users and Access > Integrations > App Store Connect API
+      bolumunden yeni bir API Key (Admin yetkili) olusturun; .p8 dosyasini indirin,
+      Key ID ve Issuer ID bilgilerini not alin.
+
+2. PROJEYI GITHUB'A YUKLEME (Windows):
+   - Ucretsiz bir GitHub hesabi acin ve yeni bir depo (repository) olusturun
+     (ornek: es-mobilya-design-app).
+   - Bu paketin tum icerigini (codemagic.yaml, package.json, www/, AppIcon.appiconset/ vb.)
+     GitHub deponuza yukleyin (GitHub Desktop ile surukle-birak veya git push).
+
+3. CODEMAGIC BAGLANTISI VE DERLEME:
+   a) https://codemagic.io adresinden GitHub hesabinizla giris yapin.
+   b) "Add application" deyip GitHub deponuzu secin (Workflow olarak codemagic.yaml algilanir).
+   c) Codemagic icinde: User Settings / Team Settings > Integrations > App Store Connect
+      bolumune girin, "Connect" deyin:
+      - Integration name: codemagic_asc  (tam olarak bu isimde olmali!)
+      - Issuer ID, Key ID ve indirdiginiz .p8 dosyasini yukleyin.
+   d) Uygulamanizin sayfasina donup "Start new build" > "ios-appstore-release" secin.
+   e) Codemagic buluttaki Mac uzerinde .ipa dosyasini otomatik derleyip
+      dogrudan TestFlight / App Store Connect'e gonderecektir.
